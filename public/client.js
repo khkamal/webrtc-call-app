@@ -138,13 +138,12 @@
   // ============================================================
   function connectSignaling(roomId) {
     currentRoomId = roomId;
-    socket = io({
-      reconnection: true,
-      reconnectionAttempts: Infinity,
-      reconnectionDelay: 1000,
-      reconnectionDelayMax: 5000,
-    });
-
+    socket = io("https://webrtc-call-app-voag.onrender.com", {
+  reconnection: true,
+  reconnectionAttempts: Infinity,
+  reconnectionDelay: 1000,
+  reconnectionDelayMax: 5000,
+});
     socket.on('connect', () => {
       console.log('[socket] connected', socket.id);
       socket.emit('join-room', currentRoomId);
