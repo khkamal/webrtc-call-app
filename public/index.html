@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P2P Video Call</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOBBY SCREEN ===================== -->
+  <section id="lobby-screen" class="screen active">
+    <div class="lobby-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>P2P Video Call</h1>
+      </div>
+      <p class="subtitle">Enter a room ID to start or join a call. Share the same ID with the other person.</p>
+
+      <form id="join-form">
+        <label for="room-input">Room ID</label>
+        <input
+          id="room-input"
+          type="text"
+          placeholder="e.g. team-standup-42"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="join-btn">
+          <span id="join-btn-text">Join Room</span>
+          <span id="join-spinner" class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <div id="lobby-error" class="error-msg hidden"></div>
+
+      <div class="preview-wrap">
+        <video id="lobby-preview" autoplay playsinline muted></video>
+        <p class="preview-label">Camera preview</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CALL SCREEN ===================== -->
+  <section id="call-screen" class="screen">
+    <header class="call-header">
+      <div class="room-info">
+        <span class="brand-dot"></span>
+        <span id="room-name-label">Room</span>
+      </div>
+      <div class="status-wrap">
+        <span id="status-dot" class="status-dot disconnected"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </header>
+
+    <main class="video-grid">
+      <div class="video-tile remote-tile">
+        <video id="remote-video" autoplay playsinline></video>
+        <div id="remote-placeholder" class="video-placeholder">
+          <div class="avatar-circle">👤</div>
+          <p>Waiting for the other person to join…</p>
+        </div>
+        <span class="tile-label">Remote</span>
+      </div>
+
+      <div class="video-tile local-tile">
+        <video id="local-video" autoplay playsinline muted></video>
+        <span class="tile-label">You</span>
+        <div id="local-muted-badge" class="muted-badge hidden">🎤 Muted</div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <button id="toggle-mic-btn" class="control-btn" title="Mute/Unmute microphone">
+        <span id="mic-icon">🎤</span>
+      </button>
+      <button id="toggle-cam-btn" class="control-btn" title="Turn camera on/off">
+        <span id="cam-icon">📷</span>
+      </button>
+      <button id="leave-btn" class="control-btn danger" title="Leave call">
+        <span>📞</span>
+      </button>
+    </footer>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
